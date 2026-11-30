@@ -29,4 +29,10 @@ public class Paddle {
     public double getY() {
         return y;
     }
+public int getWidth() {
+        return WIDTH;
+}
+public int getHeight() {
+        return HEIGHT;
+}
 }
