@@ -1,19 +1,13 @@
 public class BrickManager {
-    private static final int ROWS = 5;
-    private static final int COLUMNS = 8;
-    private static final int START_X = 39;
-    private static final int START_Y = 60;
-    private static final int HORIZONTAL_GAP = 6;
-    private static final int VERTICAL_GAP = 6;
     private Brick[][] bricks;
 
     public BrickManager() {
-        bricks = new Brick[ROWS][COLUMNS];
+        bricks = new Brick[GameConstants.BRICK_ROWS][GameConstants.BRICK_COLUMNS];
 
-        for (int row = 0; row < ROWS; row++) {
-            for (int col = 0; col < COLUMNS; col++) {
-                double x = START_X + col * (85 + HORIZONTAL_GAP);
-                double y = START_Y + row * (25 + VERTICAL_GAP);
+        for (int row = 0; row < GameConstants.BRICK_ROWS; row++) {
+            for (int col = 0; col < GameConstants.BRICK_COLUMNS; col++) {
+                double x = GameConstants.BRICK_START_X + col * (GameConstants.BRICK_WIDTH + GameConstants.BRICK_HORIZONTAL_GAP);
+                double y = GameConstants.BRICK_START_Y + row * (GameConstants.BRICK_HEIGHT + GameConstants.BRICK_VERTICAL_GAP);
 
                 bricks[row][col] = new Brick(x, y);
             }
@@ -23,16 +17,16 @@ public class BrickManager {
         return bricks[row][col];
     }
     public int getRows() {
-        return ROWS;
+        return GameConstants.BRICK_ROWS;
     }
     public int getColumns() {
-        return COLUMNS;
+        return GameConstants.BRICK_COLUMNS;
     }
     public int getRemainingCount() {
         int count = 0;
 
-        for (int row = 0; row < ROWS; row++) {
-            for (int col = 0; col < COLUMNS; col++) {
+        for (int row = 0; row < GameConstants.BRICK_ROWS; row++) {
+            for (int col = 0; col < GameConstants.BRICK_COLUMNS; col++) {
 
                 if (!bricks[row][col].isDestroyed()) {
                     count++;

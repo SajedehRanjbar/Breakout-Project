@@ -6,7 +6,7 @@ public class GameEngine {
     private volatile boolean movingLeft;
     private volatile boolean movingRight;
     private int score = 0;
-    private int lives = 3;
+    private int lives = GameConstants.STARTING_LIVES;
     private int highScore;
     private GameState gameState = GameState.READY;
     private HighScoreStorage scoreStorage;
@@ -48,11 +48,11 @@ public class GameEngine {
     }
     private void resetGame() {
         paddle = new Paddle();
-        ball = new Ball(paddle.getX() + 42, paddle.getY() - 16);
+        ball = new Ball(paddle.getX() + GameConstants.BALL_START_X_OFFSET, paddle.getY() - GameConstants.BALL_START_Y_OFFSET);
         brickManager = new BrickManager();
         canvas.resetDrawing();
         score = 0;
-        lives = 3;
+        lives = GameConstants.STARTING_LIVES;
         movingLeft = false;
         movingRight = false;
         gameState = GameState.READY;
@@ -109,7 +109,7 @@ public class GameEngine {
         }
     }
     private void checkBallLost() {
-        if (ball.getY() + ball.getDiameter() >= 600) {
+        if (ball.getY() + ball.getDiameter() >= GameConstants.WINDOW_HEIGHT) {
             lives--;
             ball.setVx(0);
             ball.setVy(0);
@@ -144,8 +144,8 @@ public class GameEngine {
             }
         }
         if (gameState == GameState.READY) {
-            ball.setX(paddle.getX() + 42);
-            ball.setY(paddle.getY() - 16);
+            ball.setX(paddle.getX() + GameConstants.BALL_START_X_OFFSET);
+            ball.setY(paddle.getY() - GameConstants.BALL_START_Y_OFFSET);
         } else if (gameState == GameState.RUNNING) {
             ball.move();
             checkPaddleCollision();
@@ -156,7 +156,7 @@ public class GameEngine {
             }
             if (gameState == GameState.RUNNING) {
                 if (ball.getX() <= 0 ||
-                        ball.getX() + ball.getDiameter() >= 800) {
+                        ball.getX() + ball.getDiameter() >= GameConstants.WINDOW_WIDTH) {
                     ball.reverseX();
                 }
                 if (ball.getY() <= 0) {
@@ -175,7 +175,7 @@ public class GameEngine {
         while (true) {
             update();
             try {
-                Thread.sleep(16);
+                Thread.sleep(GameConstants.FRAME_DELAY);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;

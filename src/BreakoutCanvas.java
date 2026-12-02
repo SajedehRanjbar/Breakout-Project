@@ -72,9 +72,9 @@ public class BreakoutCanvas {
             scoreLabel.setColor(Color.WHITE);
             livesLabel.setColor(Color.WHITE);
             highScoreLabel.setColor(Color.WHITE);
-            program.add(scoreLabel, 15, 23);
-            program.add(livesLabel, 300, 23);
-            program.add(highScoreLabel, 570, 23);
+            program.add(scoreLabel, GameConstants.SCORE_LABEL_X, GameConstants.HUD_LABEL_Y);
+            program.add(livesLabel, GameConstants.LIVES_LABEL_X, GameConstants.HUD_LABEL_Y);
+            program.add(highScoreLabel, GameConstants.HIGH_SCORE_LABEL_X, GameConstants.HUD_LABEL_Y);
         }
         scoreLabel.setLabel("Score: " + score);
         livesLabel.setLabel("Lives: " + lives);
@@ -106,8 +106,8 @@ public class BreakoutCanvas {
         } else {
             messageLabel.setLabel(message);
         }
-        double x = (800 - messageLabel.getWidth()) / 2.0;
-        messageLabel.setLocation(x, 320);
+        double x = (GameConstants.WINDOW_WIDTH - messageLabel.getWidth()) / 2.0;
+        messageLabel.setLocation(x, GameConstants.MESSAGE_Y);
     }
     public void resetDrawing() {
         if (paddleShape != null) {

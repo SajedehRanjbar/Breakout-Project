@@ -1,26 +1,23 @@
 public class Paddle {
     private double x;
     private final double y;
-    private static final int WIDTH = 100;
-    private static final int HEIGHT = 15;
-    private static final int SPEED = 8;
 
     public Paddle() {
-        x = 350;
-        y = 545;
+        x = GameConstants.PADDLE_START_X;
+        y = GameConstants.PADDLE_START_Y;
     }
     public void moveLeft() {
-        x -= SPEED;
+        x -= GameConstants.PADDLE_SPEED;;
 
         if (x < 0) {
             x = 0;
         }
     }
     public void moveRight() {
-        x += SPEED;
+        x += GameConstants.PADDLE_SPEED;;
 
-        if (x > 700) {
-            x = 700;
+        if (x > GameConstants.WINDOW_WIDTH - GameConstants.PADDLE_WIDTH) {
+            x = GameConstants.WINDOW_WIDTH - GameConstants.PADDLE_WIDTH;
         }
     }
     public double getX() {
@@ -30,9 +27,9 @@ public class Paddle {
         return y;
     }
     public int getWidth() {
-        return WIDTH;
+        return GameConstants.PADDLE_WIDTH;
     }
     public int getHeight() {
-        return HEIGHT;
+        return GameConstants.PADDLE_HEIGHT;
     }
 }
