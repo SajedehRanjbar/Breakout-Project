@@ -29,6 +29,7 @@ The project follows a simple separation of responsibilities:
 - `GameState`: Defines the possible states of the game.
 - `HighScoreStorage`: Defines the interface for storing the highest score.
 - `InMemoryScoreStorage`: Stores the highest score in memory during the game session.
+- `GameConstants`: Stores game configuration constants.
 ## Game Features
 - Paddle movement with keyboard controls.
 - Ball movement and wall bouncing.
