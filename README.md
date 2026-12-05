@@ -40,4 +40,4 @@ The project follows a simple separation of responsibilities:
 ## High Score
 The current implementation uses in-memory storage for the high score. The high score is preserved when the game is restarted, but it is reset when the application is closed.
 ## Author
-Developed as a university programming assignment.
+Sajedeh Ranjbar
